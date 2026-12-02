@@ -256,9 +256,9 @@ async function main(){
     raf=(!settled&&!D.hidden&&scrollY<top0+len+Hh)?requestAnimationFrame(loop):0};
   function wake(){if(!raf&&!D.hidden&&scrollY<top0+len+Hh){last=performance.now();raf=requestAnimationFrame(loop)}}
   addEventListener('scroll',wake,{passive:true});D.addEventListener('visibilitychange',wake);
-  // context loss: the poster stands in while the browser rebuilds, and the film comes back with its next frame
-  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();H.classList.add('film-lost');H.classList.remove('film-on')});
-  cv.addEventListener('webglcontextrestored',()=>{layout();draw(clock);H.classList.add('film-on');H.classList.remove('film-lost');wake()});
+  // context loss (a GPU reset, often on a reload): the stage goes back to the studio's black, never to the 2D poster, and Pip fades up again with the restored context's first frame
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();H.classList.remove('film-on')});
+  cv.addEventListener('webglcontextrestored',()=>{layout();draw(clock);H.classList.add('film-on');wake()});
   wake();
 }
 // the engine's capture reads the same story as a 20 s film: every beat is a window of the scroll
