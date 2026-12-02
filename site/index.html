@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Candy: a tiny friend that watches your memecoins</title>
-    <meta name="description" content="Candy is a little mascot that lives at the top of your screen and watches your memecoins: watchlist, alerts, wallet PnL, trading limits and an AI chat. Free and open source for Windows, macOS and Linux." />
+    <title>Pip: a tiny friend that watches your memecoins</title>
+    <meta name="description" content="Pip is a little mascot that lives at the top of your screen and watches your memecoins: watchlist, alerts, wallet PnL, trading limits and an AI chat. Free and open source for Windows, macOS and Linux." />
     <meta name="theme-color" content="#05070a" />
     <link rel="icon" type="image/svg+xml" href="/mascot/still/idle.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Meet Candy" />
+    <meta property="og:title" content="Meet Pip" />
     <meta property="og:description" content="A little mascot that lives at the top of your screen and watches your memecoins. Free and open source." />
     <meta property="og:url" content="__SITE__/" />
     <meta property="og:image" content="__SITE__/assets/og.jpg?v=2" />
@@ -18,12 +18,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" />
     <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/panels.css" />
     <!-- Vercel Web Analytics: page views, no cookies. -->
     <script defer src="/_vercel/insights/script.js"></script>
   </head>
   <body>
 <div class="dock" id="dock" aria-hidden="true">
-  <a class="brand" href="#top" tabindex="-1"><span class="cdy slot" id="dockLogo"><img src="/mascot/idle.svg" alt="" width="34" height="34"><img src="/mascot/eyes/open.svg" alt="" width="34" height="34"></span>Candy</a>
+  <a class="brand" href="#top" tabindex="-1"><span class="cdy slot" id="dockLogo"><img src="/mascot/idle.svg" alt="" width="34" height="34"><img src="/mascot/eyes/open.svg" alt="" width="34" height="34"></span>Pip</a>
   <nav aria-label="Sections"><a class="ul" href="#features" tabindex="-1">Features</a><a class="ul" href="#try" tabindex="-1">Try it</a><a class="ul" href="https://github.com/0xVendet4/trader-companion" tabindex="-1">GitHub</a></nav>
   <a class="btn w" href="#get" tabindex="-1">Download</a>
   <i class="prog" id="prog"></i>
@@ -31,17 +32,17 @@
 
 <div class="hero" id="hero">
   <div class="wrap top">
-    <a class="brand" href="#top" aria-label="Candy, home"><img src="/assets/candy.svg" alt="" width="24" height="27">Candy</a>
+    <a class="brand" href="#top" aria-label="Pip, home"><img src="/assets/candy.svg" alt="" width="24" height="27">Pip</a>
     <nav aria-label="Sections"><a class="ul" href="#features">Features</a><a class="ul" href="#try">Try it</a><a class="ul" href="https://github.com/0xVendet4/trader-companion">GitHub</a></nav>
     <a class="btn w" href="#get">Download</a>
   </div>
   <div id="stage">
     <canvas id="chart" aria-hidden="true"></canvas>
-    <button id="candy" type="button" aria-label="Candy, standing on a live candlestick chart. Poke him."><span class="fly" id="flyer"><span class="hop" id="hopper"><span class="cdy"><img id="cBody" src="/mascot/idle.svg" alt="" width="300" height="300"><img id="cEyes" src="/mascot/eyes/open.svg" alt="" width="300" height="300"></span></span></span></button>
+    <button id="candy" type="button" aria-label="Pip, standing on a live candlestick chart. Poke him."><span class="fly" id="flyer"><span class="hop" id="hopper"><span class="cdy"><img id="cBody" src="/mascot/idle.svg" alt="" width="300" height="300"><img id="cEyes" src="/mascot/eyes/open.svg" alt="" width="300" height="300"></span></span></span></button>
     <div class="chip" id="chip" aria-hidden="true"><s id="chipTag">ALERT</s><b id="chipT">CANDLE +34.2% in 5 min</b><span id="chipS">MC $5.6M · liq $183K</span></div>
     <div class="wrap copy" id="top"><div class="copy-in">
       <a class="pill op" style="--i:0" href="https://apps.microsoft.com/detail/9N2W6TPSTBLQ?mode=direct"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.5 12.5l3.6 3.4 7.4-7.6"/></svg>Verified on the Microsoft Store</a>
-      <h1 class="title"><span id="w1">Meet</span><span id="w2">Candy.</span></h1>
+      <h1 class="title"><span id="w1">Meet</span><span id="w2">Pip.</span></h1>
       <div class="room" id="room" aria-hidden="true"></div>
       <p class="lead op" style="--i:1">A little candle that lives at the top of your screen and keeps an eye on your memecoins. It cheers on a pump and sulks on a dump, so you don't have to stare at charts all day.</p>
       <div class="ctas op" style="--i:2">
@@ -59,13 +60,13 @@
     <div class="sc-track" id="scTrack">
       <div class="wrap sc-stage">
         <div class="sc-copy" id="scCopy">
-          <div class="sc-step"><p class="eyebrow">The island</p><h2>Folded, it's one line at the top of your screen</h2><p class="body">Your tokens take turns in a ticker 350 pixels wide, with a dot for each one's last hour. You keep trading; Candy keeps watching.</p></div>
+          <div class="sc-step"><p class="eyebrow">The island</p><h2>Folded, it's one line at the top of your screen</h2><p class="body">Your tokens take turns in a ticker 350 pixels wide, with a dot for each one's last hour. You keep trading; Pip keeps watching.</p></div>
           <div class="sc-step"><p class="eyebrow">Watchlist</p><h2>Open it, and every coin is there</h2><p class="body">Add a token by name, address or DexScreener link: price, market cap, liquidity, volume, buys and sells, with a tiny chart. Solana, BSC, Ethereum, Base and Robinhood Chain.</p></div>
-          <div class="sc-step"><p class="eyebrow">Alerts</p><h2>When it matters, Candy calls you</h2><p class="body">Alerts on price, market cap or sell pressure. When one hits, the card pops, Candy jumps, and a notification waits for you to act on it.</p></div>
-          <div class="sc-step"><p class="eyebrow">Then</p><h2>It folds back out of your way</h2><p class="body">One line again, with an amber dot on Candy until you look.</p></div>
+          <div class="sc-step"><p class="eyebrow">Alerts</p><h2>When it matters, Pip calls you</h2><p class="body">Alerts on price, market cap or sell pressure. When one hits, the card pops, Pip jumps, and a notification waits for you to act on it.</p></div>
+          <div class="sc-step"><p class="eyebrow">Then</p><h2>It folds back out of your way</h2><p class="body">One line again, with an amber dot on Pip until you look.</p></div>
         </div>
         <div class="sc-isl-box" id="scBox">
-          <div class="isl" id="isl" role="img" aria-label="Candy's island: a one-line ticker that opens into the watchlist and shows an alert">
+          <div class="isl" id="isl" role="img" aria-label="Pip's island: a one-line ticker that opens into the watchlist and shows an alert">
             <div class="isl-glow" id="islGlow"></div>
             <div class="isl-clip" id="islClip" aria-hidden="true">
               <img id="islList" src="/assets/hero.webp" alt="" width="660" height="260">
@@ -81,30 +82,30 @@
   <section class="wrap" id="more" aria-label="More features">
     <article class="feat" data-rv>
       <div class="txt rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/cool.svg" alt="" width="30" height="30"><img src="/mascot/eyes/narrow.svg" alt="" width="30" height="30"></span>My wallet</p><h2>Your wallet, read-only</h2>
-        <p class="body">Paste a wallet address and see what you hold, where you got in and your PnL, including today's profit. Solana and EVM wallets. Candy only reads: no keys, no connect button.</p></div>
-      <div class="shot rv" style="--i:1"><span class="cdy peek" aria-hidden="true"><img src="/mascot/proud.svg" alt="" width="96" height="96"></span><figure class="island"><img src="/assets/wallet.webp" alt="The wallet view with holdings and PnL" width="660" height="320" loading="lazy"></figure></div>
+        <p class="body">Paste a wallet address and see what you hold, where you got in and your PnL, including today's profit. Solana and EVM wallets. Pip only reads: no keys, no connect button.</p></div>
+      <div class="shot rv" style="--i:1"><span class="peek" aria-hidden="true" data-mood="proud" style="--n:0"><span class="cdy"><img src="/mascot/proud.svg" alt="" width="96" height="96"></span></span><figure class="island" data-app="wallet"><img src="/assets/wallet.webp" alt="The wallet view with holdings and PnL" width="660" height="320" loading="lazy"></figure></div>
     </article>
     <article class="feat" data-rv>
       <div class="txt rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/stop.svg" alt="" width="30" height="30"><img src="/mascot/eyes/open.svg" alt="" width="30" height="30"></span>Discipline</p><h2>It keeps you honest</h2>
         <p class="body">A daily loss limit, a trade cap, a cooldown after a loss and a nudge before you chase a pump. Your rules, kept by a friend who never gets tired.</p></div>
-      <div class="shot rv" style="--i:1"><span class="cdy peek" aria-hidden="true"><img src="/mascot/nervous.svg" alt="" width="96" height="96"><img src="/mascot/eyes/wide.svg" alt="" width="96" height="96"></span><figure class="island"><img src="/assets/discipline.webp" alt="Today's trades, the loss limit and the session timer" width="660" height="236" loading="lazy"></figure></div>
+      <div class="shot rv" style="--i:1"><span class="peek" aria-hidden="true" data-mood="nervous" data-blink style="--n:1"><span class="cdy"><img src="/mascot/nervous.svg" alt="" width="96" height="96"><img src="/mascot/eyes/wide.svg" alt="" width="96" height="96"></span></span><figure class="island" data-app="discipline"><img src="/assets/discipline.webp" alt="Today's trades, the loss limit and the session timer" width="660" height="236" loading="lazy"></figure></div>
     </article>
     <article class="feat" data-rv>
-      <div class="txt rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/curious.svg" alt="" width="30" height="30"><img src="/mascot/eyes/open.svg" alt="" width="30" height="30"></span>Ask Candy</p><h2>A second look at any project</h2>
+      <div class="txt rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/curious.svg" alt="" width="30" height="30"><img src="/mascot/eyes/open.svg" alt="" width="30" height="30"></span>Ask Pip</p><h2>A second look at any project</h2>
         <p class="body">An optional AI chat on your own OpenAI key. Drop a project's site on it for a quick check of the domain, the hosting and any red flags. Or just talk to it: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>, <kbd>⌘</kbd><kbd>⌥</kbd><kbd>M</kbd> on a Mac.</p></div>
-      <div class="shot rv" style="--i:1"><span class="cdy peek" aria-hidden="true"><img src="/mascot/curious.svg" alt="" width="96" height="96"><img src="/mascot/eyes/open.svg" alt="" width="96" height="96"></span><figure class="island"><img src="/assets/chat.webp" alt="Candy's chat checking a project's site" width="660" height="320" loading="lazy"></figure></div>
+      <div class="shot rv" style="--i:1"><span class="peek" aria-hidden="true" data-mood="curious" data-blink style="--n:2"><span class="cdy"><img src="/mascot/curious.svg" alt="" width="96" height="96"><img src="/mascot/eyes/open.svg" alt="" width="96" height="96"></span></span><figure class="island" data-app="chat"><img src="/assets/chat.webp" alt="Pip's chat checking a project's site" width="660" height="320" loading="lazy"></figure></div>
     </article>
     <article class="feat" data-rv>
       <div class="txt rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/love.svg" alt="" width="30" height="30"><img src="/mascot/eyes/hearts.svg" alt="" width="30" height="30"></span>Wardrobe</p><h2>Dress it up</h2>
-        <p class="body">37 hats, 36 faces, 24 colours and 15 costumes, Floki the viking shiba and Max Headroom included. Candy speaks 10 languages, too.</p></div>
-      <div class="shot rv" style="--i:1"><span class="cdy peek" aria-hidden="true"><img src="/mascot/love.svg" alt="" width="96" height="96"><img src="/mascot/eyes/hearts.svg" alt="" width="96" height="96"><img src="/mascot/outfits/crown.svg" alt="" width="96" height="96"></span><figure class="island"><img src="/assets/closet.webp" alt="The closet, with Candy wearing a crown" width="880" height="640" loading="lazy"></figure></div>
+        <p class="body">37 hats, 36 faces, 24 colours and 15 costumes, Floki the viking shiba and Max Headroom included. Pip speaks 10 languages, too.</p></div>
+      <div class="shot rv" style="--i:1"><span class="peek" aria-hidden="true" data-mood="love" style="--n:3"><span class="cdy"><img src="/mascot/love.svg" alt="" width="96" height="96"><img src="/mascot/eyes/hearts.svg" alt="" width="96" height="96"><img src="/mascot/outfits/crown.svg" alt="" width="96" height="96"></span></span><figure class="island" data-app="closet"><img src="/assets/closet.webp" alt="The closet, with Pip wearing a crown" width="880" height="640" loading="lazy"></figure></div>
     </article>
   </section>
 
   <section class="sec" data-rv aria-label="Moods">
     <div class="wrap">
       <div class="rv"><p class="eyebrow">Moods</p>
-      <h2>Candy feels the market with you</h2>
+      <h2>Pip feels the market with you</h2>
       <p class="body">His face says how your watchlist is doing before any number does. Tap one to see it move.</p></div>
       <div class="moods rv" id="moods" style="--i:1">
         <button class="mood" type="button"><span class="cdy"><img src="/mascot/happy.svg" alt="" width="84" height="84"><img src="/mascot/eyes/happy.svg" alt="" width="84" height="84"></span><b>Happy</b><span>a pump</span></button>
@@ -122,7 +123,7 @@
   <section class="sec try" id="try" data-rv>
     <div class="wrap">
       <div class="rv"><p class="eyebrow">Try it</p>
-      <h2>The real Candy, on demo data</h2>
+      <h2>The real Pip, on demo data</h2>
       <p class="body">Click around the island, or watch the one-minute tour with sound on.</p></div>
       <div class="rv" style="--i:1">
         <div class="modes" role="tablist" aria-label="Try it or watch the tour">
@@ -131,9 +132,9 @@
           <button type="button" role="tab" aria-selected="false" data-mode="tour"><span aria-hidden="true">▶</span>Watch the tour</button>
         </div>
         <div class="screen" data-mode="play">
-          <div class="screen-bar"><i></i><i></i><i></i><span id="screen-note">This is the real Candy, on demo data. Click around.</span></div>
-          <iframe src="/demo.html?play&amp;format=horizontal" title="Candy, live demo" loading="lazy" allow="autoplay"></iframe>
-          <div class="screen-phone"><img src="/assets/hero.webp" alt="Candy's watchlist" width="660" height="260"><p>Open this page on a computer to try Candy live, or watch the tour.</p></div>
+          <div class="screen-bar"><i></i><i></i><i></i><span id="screen-note">This is the real Pip, on demo data. Click around.</span></div>
+          <iframe src="/demo.html?play&amp;format=horizontal" title="Pip, live demo" loading="lazy" allow="autoplay"></iframe>
+          <div class="screen-phone"><img src="/assets/hero.webp" alt="Pip's watchlist" width="660" height="260"><p>Open this page on a computer to try Pip live, or watch the tour.</p></div>
         </div>
       </div>
     </div>
@@ -144,7 +145,7 @@
       <div class="rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/proud.svg" alt="" width="30" height="30"></span>Safety</p>
       <h2>Read-only by design</h2></div>
       <div class="cards">
-        <div class="card rv" style="--i:1"><b>No keys, ever</b><p>Candy never asks for a seed phrase or a private key, and it never trades.</p></div>
+        <div class="card rv" style="--i:1"><b>No keys, ever</b><p>Pip never asks for a seed phrase or a private key, and it never trades.</p></div>
         <div class="card rv" style="--i:2"><b>No account, no tracking</b><p>Your settings stay on your computer. No ads, no analytics.</p></div>
         <div class="card rv" style="--i:3"><b>Built in the open</b><p>Every download is built by GitHub from code you can read, and the Windows app is certified by Microsoft.</p></div>
       </div>
@@ -153,7 +154,7 @@
 
   <section class="sec get" id="get" data-rv>
     <div class="wrap">
-      <div class="rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/wave-1.svg" alt="" width="30" height="30"><img src="/mascot/eyes/happy.svg" alt="" width="30" height="30"></span>Get Candy</p>
+      <div class="rv"><p class="eyebrow"><span class="cdy"><img src="/mascot/wave-1.svg" alt="" width="30" height="30"><img src="/mascot/eyes/happy.svg" alt="" width="30" height="30"></span>Get Pip</p>
       <h2>Free, for Windows, macOS and Linux</h2></div>
       <div class="cards">
         <div class="rv" style="--i:1"><div class="card" data-os="win"><b>Windows</b><p>From the Microsoft Store, updates included.</p><a class="btn w" href="https://apps.microsoft.com/detail/9N2W6TPSTBLQ?mode=direct">Microsoft Store</a><a class="alt ul part" href="https://github.com/0xVendet4/trader-companion/releases/latest">or the installer on GitHub</a></div></div>
@@ -164,8 +165,9 @@
   </section>
 </main>
 
-<footer><div class="wrap"><a class="brand" href="#top"><img src="/assets/candy.svg" alt="" width="20" height="23">Candy</a><span>© 2026 0xVendetta · MIT license</span>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="/assets/candy.svg" alt="" width="20" height="23">Pip</a><span>© 2026 0xVendetta · MIT license</span>
   <nav aria-label="Links"><a href="https://github.com/0xVendet4/trader-companion">GitHub</a><a href="https://apps.microsoft.com/detail/9N2W6TPSTBLQ">Microsoft Store</a><a href="https://github.com/0xVendet4/trader-companion/blob/main/docs/PRIVACY.md">Privacy</a></nav></div></footer>
 <script src="/site.js" defer></script>
+<script src="/panels.js" defer></script>
 </body>
 </html>

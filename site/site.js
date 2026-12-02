@@ -1,7 +1,7 @@
-// Candy's website, built on one motion system (motion-studio's site recipe):
-// - the hero is one clock: the chart, Candy's mood and the alert are functions of t, so the same page renders its own trailer
+// Pip's website, built on one motion system (motion-studio's site recipe):
+// - the hero is one clock: the chart, Pip's mood and the alert are functions of t, so the same page renders its own trailer
 //   (?capture=1 with the motion-studio engine);
-// - Candy is drawn as the app draws him (the mood's body, and the eyes on their own layer): the eyes follow the pointer, he blinks,
+// - Pip is drawn as the app draws him (the mood's body, and the eyes on their own layer): the eyes follow the pointer, he blinks,
 //   and he answers pokes the way the app does (a wave at two, a spin at three, dizzy at five, fed up at eight);
 // - leaving the hero, he flies into the logo of a glass dock; the island scene below is pinned and drawn from scroll progress;
 // - everything below the first screen reveals once; reduced motion, ?static and print show it all at rest.
@@ -16,7 +16,7 @@ const quint=u=>1-Math.pow(1-u,5),inOut4=u=>u<.5?8*u*u*u*u:1-Math.pow(-2*u+2,4)/2
 const win=(x,a,b)=>clamp((x-a)/(b-a));
 const hash=k=>{let a=Math.floor(k)*2654435761>>>0;a^=a>>>15;a=Math.imul(a,2246822519)>>>0;a^=a>>>13;return(a>>>0)/4294967296};
 
-// ---------- Candy's looks: the app's own pairs of body and eyes (public/mascot/mascot.json)
+// ---------- Pip's looks: the app's own pairs of body and eyes (public/mascot/mascot.json)
 const LOOK={idle:{f:['idle'],e:'open',b:1},happy:{f:['happy'],e:'happy'},celebrate:{f:['celebrate-1','celebrate-2'],e:'stars'},excited:{f:['excited'],e:'sparkle'},
   shocked:{f:['shocked'],e:'wide'},sad:{f:['sad'],e:'open',b:1},relieved:{f:['relieved']},wave:{f:['wave-1','wave-2'],e:'happy'},dizzy:{f:['dizzy']},
   angry:{f:['angry'],e:'narrow'},nervous:{f:['nervous'],e:'wide'},bored:{f:['bored']},sleepy:{f:['sleepy']},proud:{f:['proud']}};
@@ -42,7 +42,7 @@ function layout(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);H2
   cv.width=Math.round(W*DPR);cv.height=Math.round(H2*DPR);const wide=!CAP&&W>820;
   const right=copy.querySelector('.copy-in').getBoundingClientRect().right-r.left;
   if(wide){const size=Math.min(H2*.4,360);L={wide,x:W*.71,size,cw:Math.max(16,W/54),bandTop:70+size,bandBot:H2-40,fadeA:right-10,fadeB:right+140}}
-  else{const rr=room.getBoundingClientRect(),y0=rr.top-r.top,row=CAP?150:80,area=Math.max(200,rr.height-row),size=Math.min(area*.5,CAP?320:190); // a phone: Candy and his chart sit between the title and the text
+  else{const rr=room.getBoundingClientRect(),y0=rr.top-r.top,row=CAP?150:80,area=Math.max(200,rr.height-row),size=Math.min(area*.5,CAP?320:190); // a phone: Pip and his chart sit between the title and the text
     L={wide,x:W*.64,size,cw:Math.max(10,W/(CAP?30:24)),chipY:y0,bandTop:y0+row+size*1.02,bandBot:y0+rr.height-8,fadeA:-1,fadeB:0}}
   candy.style.width=candy.style.height=L.size+'px'}
 const dockImgs=[...document.querySelectorAll('#dockLogo img')];
@@ -61,7 +61,7 @@ function renderAt(t){
   const span=Math.max(140,hi-lo),Y=p=>L.bandTop+(hi-p)/span*(L.bandBot-L.bandTop),base=(L.bandTop+L.bandBot)/2;
   g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H2);
   g.globalAlpha=1;g.strokeStyle='rgba(255,255,255,.035)';g.lineWidth=1;for(let y=Math.round(base%56);y<H2;y+=56){g.beginPath();g.moveTo(0,y+.5);g.lineTo(W,y+.5);g.stroke()}
-  // candles up to now; the one under Candy is still forming
+  // candles up to now; the one under Pip is still forming
   const first=Math.floor(now-(x0/cw)-2);
   for(let k=first;k<=Math.floor(now);k++){const x=x0-(now-k)*cw,o=price(k),c=price(Math.min(k+1,now)),hi2=Math.max(o,c)+6+hash(k*3)*10,lo2=Math.min(o,c)-6-hash(k*3+1)*10,up=c>=o;
     g.globalAlpha=.1+.9*clamp((x-L.fadeA)/(L.fadeB-L.fadeA));g.fillStyle=g.strokeStyle=up?'#34d399':'#f4505e';g.lineWidth=Math.max(1.5,cw*.12);
@@ -77,7 +77,7 @@ function renderAt(t){
     const a1=`$${usd.toFixed(6)}  `,a2=`${pct>=0?'+':'−'}${Math.abs(pct).toFixed(1)}% vs now`;g.font='500 12px "JetBrains Mono",ui-monospace,monospace';
     const w1=g.measureText(a1).width,tw=w1+g.measureText(a2).width+18,lx=Math.min(xk+10,x0-tw-6),ly=p.y-13;g.fillStyle='rgba(12,14,16,.92)';g.beginPath();g.roundRect(lx,ly,tw,26,8);g.fill();
     g.strokeStyle='rgba(255,255,255,.14)';g.stroke();g.textBaseline='middle';g.fillStyle='#f5f6f8';g.fillText(a1,lx+9,ly+13.5);g.fillStyle=pct>=0?'#34d399':'#f4505e';g.fillText(a2,lx+9+w1,ly+13.5)}
-  // Candy stands on the price: breathing, a hop on the pump, a drop on the dump
+  // Pip stands on the price: breathing, a hop on the pump, a drop on the dump
   const tp=(ph-EV.pump)*CS,td=(ph-EV.dump)*CS,hop=tp>0&&tp<1.6?Math.abs(Math.sin(tp*Math.PI*2.4))*Math.exp(-tp*1.6)*L.size*.22:0;
   const squash=td>0&&td<.5?.12*Math.sin(td*Math.PI/.5):0,breath=.014*Math.sin(t*Math.PI*2/3.2);
   const cx=x0+cw*.36-L.size/2,cy=yn-L.size*.93-hop;candy.style.transform=`translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(${(1+squash*.6).toFixed(4)},${(1+breath-squash).toFixed(4)})`;
@@ -95,7 +95,7 @@ function renderAt(t){
   if(up||dn){const v=up?tp:td-.3,s=lerp(.86,1,1-Math.pow(1-clamp(v/.25),3)),o=clamp(v/.12)*clamp(((up?5.2:2.6)-v)/.3)*(1-win(live.flight||0,0,.3));
     chip.style.visibility='visible';chip.style.opacity=o.toFixed(3);chip.classList.toggle('dn',dn);
     if(chip.dataset.k!==(up?'u':'d')){chip.dataset.k=up?'u':'d';chipTag.textContent=up?'ALERT · 5 MIN':'ALERT · 24 H';chipT.textContent=up?'CANDLE +34.2% in 5 min':'WICK −18.3% in 24 h';chipS.textContent=up?'MC $5.6M · liq $183K':'MC $919K · liq $96K'}
-    // wide: the alert hangs over Candy's head (over the rain cloud in a drop), centred on him and clear of the copy; it ignores his hops
+    // wide: the alert hangs over Pip's head (over the rain cloud in a drop), centred on him and clear of the copy; it ignores his hops
     const cw2=chip.offsetWidth,head=cy+hop+L.size*(dn?-.27:.05),cxp=L.wide?clamp(x0+cw*.36-cw2/2,16,W-16-cw2):(CAP?96:16),cyp=L.wide?Math.max(CAP?76:8,head-chip.offsetHeight-12):L.chipY; // the stage starts under the nav, so 8 px is clear of it
     chip.style.transform=`translate(${cxp.toFixed(1)}px,${cyp.toFixed(1)}px) scale(${s.toFixed(4)})`;chip.toggleAttribute('data-moving',v<.25)}
   else{chip.style.visibility='hidden';chip.dataset.k=''}
@@ -106,7 +106,7 @@ const fontsOr=ms=>Promise.race([Promise.all(['800 200px "Bricolage Grotesque"','
 window.ready=(async()=>{await (CAP?fontsOr(30000):fontsOr(700));await preload;layout();renderAt(CAP?0:START)})();
 if(CAP)return; // a capture re-measures inside renderAt; a resize listener here cleared the canvas after the first frame was drawn
 
-// ---------- the opening: the title, the chart and Candy are there on the first frame; the rest rises in within a second
+// ---------- the opening: the title, the chart and Pip are there on the first frame; the rest rises in within a second
 if(!RM&&!STATIC){H.classList.add('opening');fontsOr(700).then(()=>requestAnimationFrame(()=>{H.classList.add('opened');setTimeout(()=>say('wave',1400),150)}))}
 function say(m,ms){live.over=m;live.overUntil=performance.now()+ms;kick();setTimeout(()=>{if(paused)renderAt(tNow)},ms+30)}
 
@@ -145,7 +145,7 @@ candy.addEventListener('click',()=>{const n=performance.now();pokes=n-pokeAt<160
   else hopper.animate(hopUp,{duration:820,easing:'ease-out'});
   kick()});
 
-// ---------- the dock, and Candy's flight into its logo: a pure function of the scroll
+// ---------- the dock, and Pip's flight into its logo: a pure function of the scroll
 const hero=$('hero'),dock=$('dock'),dockLogo=$('dockLogo'),prog=$('prog'),dockLinks=[...dock.querySelectorAll('a')];
 let dockOn=null;
 function setDock(on){if(on===dockOn)return;dockOn=on;dock.classList.toggle('on',on);dock.setAttribute('aria-hidden',String(!on));for(const a of dockLinks)a.tabIndex=on?0:-1}
@@ -200,6 +200,37 @@ flight();
 const box=$('moods');                                            // the buttons are in the page, so the row never shifts in
 box.addEventListener('click',e=>{const b=e.target.closest('.mood');if(!b||RM)return;b.querySelector('.cdy').animate([{transform:'translateY(0) scale(1,1)'},{transform:'translateY(0) scale(1.12,.86)',offset:.18},{transform:'translateY(-22px) scale(.94,1.08)',offset:.5},{transform:'translateY(0) scale(1.06,.92)',offset:.82},{transform:'none'}],{duration:520,easing:'ease-out'})});
 
+// ---------- the feature panels: a pure function of the scroll. Below the screen's centre a panel slides in from its own side
+// (scaled to 95 %), past it the panel only drifts on (parallax), so scrolling back plays it backwards. Positions are measured on the
+// article, which never moves, never on the panel it moves. Each panel's Pip peeks over its edge: he breathes (CSS), blinks, follows
+// the pointer with his eyes and acts out his mood when his panel reaches the centre, on hover and when poked.
+const feats=[...D.querySelectorAll('#more .feat')].map((el,i)=>{const pk=el.querySelector('.peek'),c=pk&&pk.querySelector('.cdy'),im=c?[...c.querySelectorAll('img')]:[];
+  const eye=im.length>1&&!/outfits/.test(im[1].src)?im[1]:null;return {el,shot:el.querySelector('.shot'),pk,c,eye,eyeSrc:eye&&eye.getAttribute('src'),blinks:!!(pk&&pk.hasAttribute('data-blink')),
+    mood:pk&&pk.dataset.mood,side:i%2?-1:1,ex:0,ey:0,nextBlink:performance.now()+1800+i*900,blinkEnd:0,played:false,lastAct:0}});
+const ACTS={
+  proud:[[{transform:'translateY(0) scale(1,1)'},{transform:'translateY(0) scale(1.08,.9)',offset:.15},{transform:'translateY(-20px) scale(.96,1.05)',offset:.45},{transform:'translateY(0) scale(1.07,.92)',offset:.8},{transform:'none'}],720],
+  nervous:[[0,-3,3,-3,3,-2,2,-1,1,0].map((x,k)=>({transform:`translateX(${x}px) rotate(${x*.8}deg)`})),620],
+  curious:[[{transform:'rotate(0deg)'},{transform:'rotate(-13deg) translateY(-3px)',offset:.25},{transform:'rotate(-11deg) translateY(-3px)',offset:.7},{transform:'rotate(4deg)',offset:.86},{transform:'none'}],1150],
+  love:[[{transform:'rotate(0deg)'},{transform:'rotate(-8deg) translateY(-8px)',offset:.2},{transform:'rotate(8deg) translateY(-12px)',offset:.45},{transform:'rotate(-5deg) translateY(-4px)',offset:.7},{transform:'none'}],1200]};
+function act(f){const n=performance.now();if(RM||STATIC||!f.c||n-f.lastAct<900)return;f.lastAct=n;const a=ACTS[f.mood];if(a)f.c.animate(a[0],{duration:a[1],easing:'ease-out'})}
+let fpx=-1,fpy=-1,featRaf=0,featOn=false;
+function featFrame(now){featRaf=0;if(!featOn||D.hidden)return;const vh=innerHeight,vw=innerWidth,phone=vw<=820;
+  for(const f of feats){const r=f.el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200){f.played=false;continue}
+    const u=clamp((r.top+r.height/2-vh/2)/vh,-1,1),inn=ss(clamp(u/.8)),room=Math.max(0,Math.min(56,(vw-f.el.offsetWidth)/2-8));
+    const x=phone?0:f.side*room*inn,y=u*(phone?16:36),k=phone?1:1-.05*inn;
+    f.shot.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${k.toFixed(4)})`;
+    if(!f.played&&Math.abs(u)<.16&&f.el.classList.contains('in')){f.played=true;setTimeout(()=>act(f),500)}
+    if(f.eye){const p=f.pk.getBoundingClientRect(),cx=p.left+p.width/2,cy=p.top+p.height*.47,s=p.width/128;
+      const tx=fpx<0?0:clamp((fpx-cx)/260,-1,1)*3.4*s,ty=fpx<0?0:clamp((fpy-cy)/260,-1,1)*2.4*s;f.ex+=(tx-f.ex)*.2;f.ey+=(ty-f.ey)*.2;
+      if(f.blinks){if(now>f.nextBlink){f.blinkEnd=now+130;f.nextBlink=now+2600+Math.random()*3800}const src=now<f.blinkEnd?'/mascot/eyes/blink.svg':f.eyeSrc;if(f.eye.getAttribute('src')!==src)f.eye.setAttribute('src',src)}
+      f.eye.style.transform=`translate(${f.ex.toFixed(2)}px,${f.ey.toFixed(2)}px)`}}
+  featRaf=requestAnimationFrame(featFrame)}
+if(!RM&&!STATIC&&feats.length){
+  new IntersectionObserver(es=>{featOn=es[0].isIntersecting;if(featOn&&!featRaf)featRaf=requestAnimationFrame(featFrame)},{rootMargin:'200px 0px'}).observe($('more'));
+  D.addEventListener('visibilitychange',()=>{if(featOn&&!D.hidden&&!featRaf)featRaf=requestAnimationFrame(featFrame)});
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){fpx=e.clientX;fpy=e.clientY}},{passive:true});
+  for(const f of feats){if(!f.pk)continue;f.pk.addEventListener('click',()=>act(f));f.shot.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')act(f)})}}
+
 // ---------- the download card for the visitor's system lights up
 {const ua=navigator.userAgent,os=/Windows/i.test(ua)?'win':/Macintosh|Mac OS X/i.test(ua)&&!/iPhone|iPad/i.test(ua)?'mac':/Linux|X11/i.test(ua)&&!/Android/i.test(ua)?'linux':'';
   const c=os&&D.querySelector(`.get .card[data-os="${os}"]`);if(c){c.classList.add('mine');c.insertAdjacentHTML('afterbegin','<span class="yours">Your system</span>')}}
@@ -210,7 +241,7 @@ if(!RM&&!STATIC){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isInt
 
 // ---------- try it, or watch the tour, in the same screen. Phones can't click around the desk, so they start on the tour.
 const screen=D.querySelector('.screen'),frameEl=screen?.querySelector('iframe'),note=$('screen-note'),pill=$('pillbg');
-const MODES={play:{src:'/demo.html?play&format=horizontal',note:'This is the real Candy, on demo data. Click around.'},tour:{src:'/demo.html?format=horizontal',note:'The tour, about a minute. Press play, with sound on.'}};
+const MODES={play:{src:'/demo.html?play&format=horizontal',note:'This is the real Pip, on demo data. Click around.'},tour:{src:'/demo.html?format=horizontal',note:'The tour, about a minute. Press play, with sound on.'}};
 const tabs=[...D.querySelectorAll('.modes button')];
 const placePill=()=>{const t=tabs.find(b=>b.getAttribute('aria-selected')==='true');if(t&&pill){pill.style.width=t.offsetWidth+'px';pill.style.translate=`${t.offsetLeft}px 0`}};
 const show=mode=>{if(!screen||!frameEl)return;screen.dataset.mode=mode;for(const t of tabs)t.setAttribute('aria-selected',String(t.dataset.mode===mode));if(note)note.textContent=MODES[mode].note;frameEl.src=MODES[mode].src;placePill()};
